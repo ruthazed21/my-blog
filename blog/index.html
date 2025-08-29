@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rutha's Blog</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-[#1a0000]">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      function Header() {
+        return (
+          <header className="bg-[#4d0000] text-white p-6 text-center shadow-md">
+            <h1 className="text-4xl font-bold text-[#ffcccc]">🌹 My Life Blog 🌹</h1>
+            <p className="text-[#ff9999] mt-2">
+              Exploring change, growth & the journey
+            </p>
+          </header>
+        );
+      }
+
+      function BlogImage() {
+        return (
+          <section className="mt-6 text-center">
+            <img
+              src="https://picsum.photos/800/300"
+              alt="Blog banner"
+              className="mx-auto rounded-lg border-4 border-[#660000] shadow-lg"
+            />
+          </section>
+        );
+      }
+
+      function AuthorSection() {
+        return (
+          <section className="bg-[#330000] text-[#ffcccc] p-6 rounded-lg mt-8">
+            <h2 className="text-2xl text-[#ff9999] mb-2">Author's Note</h2>
+            <p>
+              Change is never easy, but like a rose that blooms from deep red
+              soil, it carries beauty. Through this blog, I share my reflections
+              on transformation and growth.
+            </p>
+          </section>
+        );
+      }
+
+      function Content() {
+        return (
+          <section className="bg-[#330000] text-[#ffcccc] p-6 rounded-lg mt-8">
+            <h2 className="text-2xl text-[#ff9999] mb-4">Main Blog Post</h2>
+            <p className="leading-relaxed">
+              Change is like the deep red of a sunset—inevitable, bold, and
+              beautiful. It comes when we least expect it, reshaping our journey.
+              Rather than resisting, we can embrace it and walk with courage into
+              what comes next.
+            </p>
+          </section>
+        );
+      }
+
+      function Comments() {
+        return (
+          <section className="bg-[#4d0000] text-white p-6 rounded-lg mt-8">
+            <h2 className="text-xl text-[#ff9999] mb-4">Comments</h2>
+            <div className="bg-[#660000] text-[#ffe6e6] p-4 rounded mb-3">
+              <strong>Sarah:</strong> Love this post, very inspiring! 🌹
+            </div>
+            <div className="bg-[#660000] text-[#ffe6e6] p-4 rounded">
+              <strong>John:</strong> Change really is part of life. Thanks for
+              sharing.
+            </div>
+          </section>
+        );
+      }
+
+      function FetchedPosts() {
+        const [posts, setPosts] = React.useState([]);
+
+        React.useEffect(() => {
+          fetch("https://jsonplaceholder.typicode.com/posts?_limit=3")
+            .then((res) => res.json())
+            .then((data) => setPosts(data))
+            .catch((err) => console.error("Failed to fetch posts:", err));
+        }, []);
+
+        return (
+          <section className="mt-10 bg-[#330000] p-6 rounded-lg">
+            <h2 className="text-2xl text-[#ffcccc] mb-4">Other Posts</h2>
+            {posts.map((post) => (
+              <div
+                key={post.id}
+                className="bg-[#660000] text-[#ffe6e6] p-4 mb-4 rounded shadow-md"
+              >
+                <h3 className="text-xl text-[#ff9999] mb-1">{post.title}</h3>
+                <p className="text-[#ffcccc]">{post.body}</p>
+              </div>
+            ))}
+          </section>
+        );
+      }
+
+
+function AboutMe() {
+        return (
+          <section className="bg-[#4d0000] text-white p-6 rounded-lg text-center mt-8">
+            <h2 className="text-xl text-[#ff9999] mb-4">About the Creator</h2>
+            <img
+              src="mephoto.jpg.jpg"
+              alt="Rutha zed"
+              className="w-[220px] h-[320px] mx-auto border-[10px] border-[#330000] mb-4 object-contain rounded-lg"
+            />
+            <p className="text-[#ffcccc]">
+              Heyyyyy, I'm <strong>Rutha</strong>, creator of this blog. Since
+              the blog is about change in life, change for me is one part of
+              life’s journey we can’t push, avoid, or stop. Whether we like it or
+              not, what we can do is embrace it and make the journey lovable.
+            </p>
+          </section>
+        );
+      }
+
+      function Footer() {
+        return (
+          <footer className="bg-[#330000] text-center text-[#ffcccc] p-4 mt-10 rounded-t-lg">
+            <p>© 2025 Rutha's Blog | Embracing Change 🌹</p>
+          </footer>
+        );
+      }
+
+      function App() {
+        return (
+          <div className="bg-[#1a0000] min-h-screen font-sans">
+            <Header />
+            <BlogImage />
+            <AuthorSection />
+            <Content />
+            <Comments />
+            <FetchedPosts />
+            <AboutMe />
+            <Footer />
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
